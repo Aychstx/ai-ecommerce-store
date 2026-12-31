@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI E-commerce Store Builder — by Ayesha Qaisar</title>
+<meta name="description" content="AI e-commerce store builder dashboard with products, cart, checkout, orders and sales stats. Built by Ayesha Qaisar, Professional Web Developer, Researcher and Mentor.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#F8EDE5;color:#1D2227}
+header{background:#172333;color:#fff;padding:28px 20px}h1{margin:0;font-size:34px}.sub{color:#E8CFC0;margin-top:8px;max-width:900px;line-height:1.5}
+main{max-width:1280px;margin:auto;padding:18px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+@media(max-width:950px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #D9B8A5;border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 8px 24px rgba(23,35,51,.06)}
+h2{margin:0 0 12px;color:#172333}button{background:#172333;color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;margin:6px 6px 0 0;font-weight:700}
+button.alt{background:#E8CFC0;color:#172333}button.small{padding:6px 10px;font-size:13px}button.danger{background:#8b2e2e}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:4px 0 10px;font:inherit}
+label{font-size:13px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}
+.product{border:1px solid #eee;border-radius:14px;padding:14px;background:#fff}.emoji{font-size:38px}.product b{display:block;margin-top:6px}
+.price{color:#172333;font-weight:900;margin:8px 0;font-size:18px}.muted{color:#666;font-size:14px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#F8EDE5;border-radius:12px;padding:14px;text-align:center}
+.stat b{font-size:23px;display:block;color:#172333}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.total{font-size:22px;font-weight:900;text-align:right;color:#172333}.badge{display:inline-block;background:#E8CFC0;color:#172333;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}
+.order{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+footer{text-align:center;padding:24px;color:#555}.success{background:#eef7ee;border:1px solid #b9dcb9;padding:12px;border-radius:12px;margin-top:12px}
+</style></head><body>
+<header><h1>AI E-commerce Store Builder</h1><div class="sub">Launch a professional online store with products, cart, checkout, order management, sales dashboard and WhatsApp order sharing — built for boutiques, brands, shops and online sellers.</div></header>
+<main>
+<section>
+<div class="card"><h2>Store Dashboard</h2><div class="stats">
+<div class="stat"><b id="statProducts">0</b>Products</div>
+<div class="stat"><b id="statOrders">0</b>Orders</div>
+<div class="stat"><b id="statSales">PKR 0</b>Total Sales</div>
+</div><p class="muted">Demo data is saved in your browser with localStorage. A custom full-stack version can include secure admin login, online payments, inventory, customer accounts, delivery tracking and cloud database.</p></div>
+
+<div class="card"><h2>Shop Products</h2>
+<label>Search products</label><input id="search" placeholder="Search kurti, shoes, skincare, accessories..." oninput="renderProducts()">
+<label>Category</label><select id="categoryFilter" onchange="renderProducts()"><option value="">All Categories</option></select>
+<div class="grid" id="products"></div></div>
+
+<div class="card"><h2>Add Product</h2>
+<div class="row"><div><label>Product name</label><input id="pName" placeholder="Premium Cotton Kurti"></div>
+<div><label>Category</label><input id="pCategory" placeholder="Fashion"></div></div>
+<div class="row"><div><label>Price (PKR)</label><input id="pPrice" type="number" min="1" placeholder="3499"></div>
+<div><label>Stock</label><input id="pStock" type="number" min="0" placeholder="25"></div></div>
+<label>Icon / emoji</label><input id="pEmoji" placeholder="👗" maxlength="4">
+<label>Description</label><textarea id="pDesc" rows="2" placeholder="Short professional product description"></textarea>
+<button onclick="addProduct()">Add Product</button><button class="alt" onclick="resetDemo()">Reset Demo Store</button>
+</div>
+</section>
+
+<aside>
+<div class="card"><h2>Your Cart</h2><div id="cart"></div>
+<label>Discount %</label><input id="discount" type="number" min="0" max="90" value="0" oninput="renderCart()">
+<label>Delivery fee (PKR)</label><input id="delivery" type="number" min="0" value="250" oninput="renderCart()">
+<div class="total" id="cartTotal">PKR 0</div></div>
+
+<div class="card"><h2>Checkout</h2>
+<label>Customer name</label><input id="cName" placeholder="Full name">
+<label>Phone / WhatsApp</label><input id="cPhone" placeholder="03xx xxxxxxx">
+<label>City</label><input id="cCity" placeholder="Rawalpindi">
+<label>Delivery address</label><textarea id="cAddress" rows="2" placeholder="House, street, area"></textarea>
+<label>Payment method</label><select id="cPayment"><option>Cash on Delivery</option><option>EasyPaisa</option><option>Bank Transfer</option></select>
+<button onclick="placeOrder()">Place Order</button>
+<div id="confirmation"></div></div>
+
+<div class="card"><h2>Admin Orders</h2>
+<label>Search orders</label><input id="orderSearch" placeholder="Search reference, customer or phone" oninput="renderOrders()">
+<div id="orders"></div></div>
+</aside>
+</main>
+<footer>Built by <b>Ayesha Qaisar</b> — Professional Web Developer, Researcher and Mentor<br>
+Custom full-stack e-commerce store: <a href="https://ayeshaqaisar.aychstx.workers.dev">ayeshaqaisar.aychstx.workers.dev</a> · aychstx@gmail.com</footer>
+
+<script>
+const KEY='aiEcommerceStoreV1';
+const seedProducts=[
+{id:1,name:'Premium Cotton Kurti',category:'Fashion',price:3499,stock:25,emoji:'👗',desc:'Breathable premium cotton with elegant embroidery.'},
+{id:2,name:'Running Shoes',category:'Footwear',price:5999,stock:18,emoji:'👟',desc:'Lightweight daily running shoes with soft sole.'},
+{id:3,name:'Vitamin C Serum',category:'Beauty',price:1899,stock:40,emoji:'✨',desc:'Brightening skincare serum for daily glow.'},
+{id:4,name:'Leather Handbag',category:'Accessories',price:7499,stock:12,emoji:'👜',desc:'Premium handbag with spacious compartments.'},
+{id:5,name:'Wireless Earbuds',category:'Electronics',price:4299,stock:30,emoji:'🎧',desc:'Clear sound, charging case and long battery.'},
+{id:6,name:'Organic Honey 500g',category:'Grocery',price:1299,stock:50,emoji:'🍯',desc:'Pure organic honey, sealed and hygienic packing.'}];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:seedProducts,cart:{},orders:[]}}catch(e){return{products:seedProducts,cart:{},orders:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function money(n){return 'PKR '+Number(n||0).toLocaleString('en-PK')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function categories(){const sel=document.getElementById('categoryFilter');const cur=sel.value;const cats=[...new Set(state.products.map(p=>p.category))];
+sel.innerHTML='<option value="">All Categories</option>'+cats.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('')}
+function renderProducts(){categories();const q=document.getElementById('search').value.toLowerCase();const cat=document.getElementById('categoryFilter').value;
+const list=state.products.filter(p=>(!cat||p.category===cat)&&(p.name+' '+p.category+' '+p.desc).toLowerCase().includes(q));
+document.getElementById('products').innerHTML=list.length?list.map(p=>`<div class="product"><div class="emoji">${esc(p.emoji||'🛍️')}</div><b>${esc(p.name)}</b>
+<span class="badge">${esc(p.category)}</span><p class="muted">${esc(p.desc)}</p><div class="price">${money(p.price)}</div>
+<div class="muted">Stock: ${p.stock}</div><button class="small" onclick="addToCart(${p.id})" ${p.stock<1?'disabled':''}>${p.stock<1?'Out of Stock':'Add to Cart'}</button>
+<button class="small alt" onclick="deleteProduct(${p.id})">Delete</button></div>`).join(''):'<p class="muted">No products found.</p>';renderStats()}
+function addProduct(){const name=pName.value.trim(),category=pCategory.value.trim()||'General',price=+pPrice.value,stock=+pStock.value||0;
+if(!name||!price)return alert('Please enter product name and price.');
+state.products.unshift({id:Date.now(),name,category,price,stock,emoji:pEmoji.value.trim()||'🛍️',desc:pDesc.value.trim()||'Quality product available for online order.'});
+save();renderProducts();pName.value=pCategory.value=pPrice.value=pStock.value=pEmoji.value=pDesc.value=''}
+function deleteProduct(id){state.products=state.products.filter(p=>p.id!==id);delete state.cart[id];save();renderProducts();renderCart()}
+function addToCart(id){const p=state.products.find(x=>x.id===id);if(!p||p.stock<1)return;
+state.cart[id]=Math.min((state.cart[id]||0)+1,p.stock);save();renderCart()}
+function changeQty(id,delta){const p=state.products.find(x=>x.id===id);state.cart[id]=(state.cart[id]||0)+delta;
+if(state.cart[id]<1)delete state.cart[id];if(p&&state.cart[id]>p.stock)state.cart[id]=p.stock;save();renderCart()}
+function cartItems(){return Object.entries(state.cart).map(([id,qty])=>({product:state.products.find(p=>p.id==id),qty})).filter(x=>x.product)}
+function totals(){const items=cartItems();const subtotal=items.reduce((s,x)=>s+x.product.price*x.qty,0);
+const discount=Math.round(subtotal*(+document.getElementById('discount').value||0)/100);
+const delivery=items.length?(+document.getElementById('delivery').value||0):0;
+return{items,subtotal,discount,delivery,total:subtotal-discount+delivery}}
+function renderCart(){const t=totals();
+document.getElementById('cart').innerHTML=t.items.length?`<table><tr><th>Product</th><th>Qty</th><th>Amount</th></tr>${t.items.map(x=>`<tr><td>${esc(x.product.name)}<br><span class="muted">${money(x.product.price)}</span></td>
+<td><button class="small alt" onclick="changeQty(${x.product.id},-1)">−</button> ${x.qty} <button class="small alt" onclick="changeQty(${x.product.id},1)">+</button></td>
+<td>${money(x.product.price*x.qty)}</td></tr>`).join('')}</table>
+<p class="muted">Subtotal: ${money(t.subtotal)}<br>Discount: − ${money(t.discount)}<br>Delivery: ${money(t.delivery)}</p>`:'<p class="muted">Your cart is empty. Add products from the store.</p>';
+document.getElementById('cartTotal').textContent=money(t.total)}
+function placeOrder(){const t=totals();if(!t.items.length)return alert('Your cart is empty.');
+const name=cName.value.trim(),phone=cPhone.value.trim(),city=cCity.value.trim(),address=cAddress.value.trim();
+if(!name||!phone||!address)return alert('Please enter customer name, phone and delivery address.');
+const ref='ORD-'+Date.now().toString().slice(-8);
+const order={ref,date:new Date().toLocaleString(),name,phone,city,address,payment:cPayment.value,status:'Pending',
+items:t.items.map(x=>({name:x.product.name,qty:x.qty,price:x.product.price})),subtotal:t.subtotal,discount:t.discount,delivery:t.delivery,total:t.total};
+t.items.forEach(x=>x.product.stock-=x.qty);state.orders.unshift(order);state.cart={};save();
+const msg=encodeURIComponent(`Assalamualaikum, I placed an order ${ref}. Total ${money(order.total)}. Name: ${name}. City: ${city}. Please confirm my order.`);
+document.getElementById('confirmation').innerHTML=`<div class="success"><b>Order placed successfully.</b><br>Reference: <b>${ref}</b><br>Total: <b>${money(order.total)}</b><br>
+<a target="_blank" href="https://wa.me/?text=${msg}"><button>Share Order on WhatsApp</button></a></div>`;
+renderProducts();renderCart();renderOrders()}
+function renderOrders(){const q=document.getElementById('orderSearch').value.toLowerCase();
+const list=state.orders.filter(o=>(o.ref+' '+o.name+' '+o.phone).toLowerCase().includes(q));
+document.getElementById('orders').innerHTML=list.length?list.map(o=>`<div class="order"><b>${esc(o.ref)}</b> <span class="badge">${esc(o.status)}</span>
+<div class="muted">${esc(o.date)}<br>${esc(o.name)} · ${esc(o.phone)} · ${esc(o.city)}<br>${esc(o.address)}<br>Payment: ${esc(o.payment)}</div>
+<div>${o.items.map(i=>`${esc(i.name)} × ${i.qty}`).join('<br>')}</div><b>${money(o.total)}</b><br>
+<select onchange="setStatus('${o.ref}',this.value)">${['Pending','Confirmed','Shipped','Delivered','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select>
+<button class="small alt" onclick="shareOrder('${o.ref}')">WhatsApp</button></div>`).join(''):'<p class="muted">No orders yet.</p>';renderStats()}
+function setStatus(ref,status){const o=state.orders.find(x=>x.ref===ref);if(o)o.status=status;save();renderOrders()}
+function shareOrder(ref){const o=state.orders.find(x=>x.ref===ref);if(!o)return;
+const msg=encodeURIComponent(`Order ${o.ref}: ${o.items.map(i=>i.name+' x '+i.qty).join(', ')}. Total ${money(o.total)}. Status: ${o.status}.`);
+window.open('https://wa.me/?text='+msg,'_blank')}
+function renderStats(){document.getElementById('statProducts').textContent=state.products.length;
+document.getElementById('statOrders').textContent=state.orders.length;
+document.getElementById('statSales').textContent=money(state.orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+o.total,0))}
+function resetDemo(){if(confirm('Reset demo store?')){state={products:seedProducts,cart:{},orders:[]};save();renderProducts();renderCart();renderOrders();confirmation.innerHTML=''}}
+renderProducts();renderCart();renderOrders();
+</script></body></html>
